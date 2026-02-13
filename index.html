@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fff5f7;
+      --text: #4a2c33;
+      --accent: #f3a6b1;
+      --accent-dark: #e58a98;
+      --button-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .page.active {
+      display: flex;
+      animation: fadeIn 1s ease;
+    }
+
+    .content {
+      max-width: 700px;
+      width: 100%;
+    }
+
+    h1, h2, p {
+      margin: 0 0 16px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .typewriter-line {
+      opacity: 0;
+    }
+
+    .button {
+      margin-top: 32px;
+      padding: 14px 28px;
+      border-radius: 30px;
+      border: none;
+      background: var(--accent);
+      color: var(--button-text);
+      font-size: 1rem;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .question-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.6;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .buttons-row {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    #noBtn {
+      position: relative;
+    }
+
+    .final-message {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      line-height: 1.7;
+      animation: fadeUp 1.2s ease;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) translateX(0);
+        opacity: 0.6;
+      }
+      to {
+        transform: translateY(-110vh) translateX(30px);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      p {
+        font-size: 1rem;
+      }
+
+      .question-text {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <section class="page active" id="page1">
+    <div class="content" id="typewriter">
+      <!-- Lines injected by JS -->
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="page2">
+    <div class="content">
+      <p class="question-text">
+        Even if we’re in different places,<br>
+        even if screens separate us for now,<br>
+        <br>
+        Megha Sharan, would you be my Valentine<br>
+        and keep choosing me…<br>
+        the same way I choose you, every single day?
+      </p>
+
+      <div class="buttons-row">
+        <button class="button" id="yesBtn">YES 💖</button>
+        <button class="button" id="noBtn">NO 🙈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" id="page3">
+    <div class="content">
+      <p class="final-message">
+        Muah...I knew it bubu… 💕<br><br>
+        No matter the distance, the screens, or the waiting,<br>
+        I LOVE YOU...and I HAVE ALWAYS LOVED YOU... 💕 <br><br>
+        This is just one Valentine of many to come —<br>
+        until one day, distance is just a memory<br>
+        and love is something we hold, not measure.<br><br>
+        Happy Valentine’s Day, my favourite person. 💗
+      </p>
+    </div>
+  </section>
+
+  <script>
+    /* -------- Typewriter Page -------- */
+    const lines = [
+      "Hey…",
+      "I know we’re miles apart right now,",
+      "but somehow you still feel closer to me than anyone else.",
+      "",
+      "There are days I wish I could just reach out, hold your hand,",
+      "look at you and not say anything at all...",
+      "because you already understand me without words.",
+      "",
+      "Being this far from you isn’t easy,",
+      "but it made me realise something very clearly…",
+      "distance doesn’t make love weaker ",
+      "it shows how real it actually is.",
+      "",
+      "You’re the first person I think about when I wake up,",
+      "and the last thought before I sleep.",
+      "So today, I just want to ask you something from my heart."
+    ];
+
+    const container = document.getElementById("typewriter");
+    let lineIndex = 0;
+
+    function typeLine(text, callback) {
+      const p = document.createElement("p");
+      p.className = "typewriter-line";
+      container.appendChild(p);
+
+      let charIndex = 0;
+      p.style.opacity = 1;
+
+      const interval = setInterval(() => {
+        p.textContent += text.charAt(charIndex);
+        charIndex++;
+        if (charIndex >= text.length) {
+          clearInterval(interval);
+          setTimeout(callback, 500);
+        }
+      }, 35);
+    }
+
+    function startTyping() {
+      if (lineIndex < lines.length) {
+        typeLine(lines[lineIndex], () => {
+          lineIndex++;
+          startTyping();
+        });
+      } else {
+        showContinueButton();
+      }
+    }
+
+    function showContinueButton() {
+      const btn = document.createElement("button");
+      btn.className = "button";
+      btn.textContent = "Tap to continue 💕";
+      btn.onclick = () => switchPage(1, 2);
+      container.appendChild(btn);
+      btn.style.animation = "fadeUp 1s ease";
+    }
+
+    startTyping();
+
+    /* -------- Page Switching -------- */
+    function switchPage(from, to) {
+      document.getElementById(`page${from}`).classList.remove("active");
+      document.getElementById(`page${to}`).classList.add("active");
+    }
+
+    /* -------- NO Button Dodge -------- */
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseenter", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    /* -------- YES Click -------- */
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      switchPage(2, 3);
+      startHearts();
+    });
+
+    /* -------- Floating Hearts -------- */
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
